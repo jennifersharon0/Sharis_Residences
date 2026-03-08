@@ -1,0 +1,909 @@
+/* public/css/style.css */
+
+/* =========================================
+   1. VARIABLES & BASE
+   ========================================= */
+:root {
+    /* Couleurs Oasis Indigo */
+    --bleu-nuit: #1A2B4C;
+    --bleu-nuit-dark: 111d36;
+    --or: #D4AF37;
+    --or-dark: #b5952f;
+    
+    /* Autres couleurs */
+    --secondary-green: #008009;
+    --secondary-red: #9B2C2C;
+    --text-dark: #222222;
+    --text-medium: #555555;
+    --text-light: #777777;
+    --border-color: #e0e0e0;
+    --bg-light: #F8FAFC;
+    --bg-white: #ffffff;
+    --shadow-light: rgba(0, 0, 0, 0.08);
+    --shadow-medium: rgba(0, 0, 0, 0.15);
+}
+
+body {
+    font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-light);
+    color: var(--text-medium);
+    
+    /* NOUVEAU : Configuration pour le footer */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Le corps de la page prend au minimum 100% de la hauteur de l'écran */
+}
+
+.content-main {
+    flex: 1;
+    width: 100%;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+a {
+    color: var(--bleu-nuit);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--or);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-dark);
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   2. HEADER & NAVIGATION
+   ========================================= */
+header {
+    background-color: var(--bleu-nuit);
+    color: white;
+    padding: 15px 0;
+    box-shadow: 0 2px 5px var(--shadow-medium);
+}
+
+/* --- Le conteneur du Header --- */
+header .container {
+    display: flex;
+    justify-content: space-between; /* C'EST LA LIGNE MAGIQUE : elle pousse le logo à gauche et le menu à droite */
+    align-items: center;
+    width: 100%;
+    max-width: 1400px; /* Pour s'aligner avec la largeur de tes belles pages */
+    margin: 0 auto;
+    padding: 0 40px;
+    box-sizing: border-box;
+}
+
+/* --- L'alignement parfait du Logo et du Texte --- */
+.logo a {
+    display: flex;
+    align-items: center; /* Centre l'image et le texte sur la même ligne horizontale */
+    gap:0px; /* Crée un bel espace net entre le SR et le texte */
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.logo a:hover {
+    opacity: 0.8;
+}
+
+/* On contrôle la taille de ton image "SR" */
+.logo img {
+    height: 120px; /* Taille idéale pour qu'il soit visible sans déborder */
+    width: auto;
+    object-fit: contain;
+}
+
+/* style spécifique pour le texte "SHARIS RESIDENCES" */
+.logo .nom-marque {
+    color: var(--or);
+    font-size: 1.4em; /* Un peu plus petit pour l'élégance */
+    font-weight: 500; /* On réduit l'épaisseur (gras) pour s'accorder avec la finesse du SR */
+    letter-spacing: 3px; /* Un espacement large entre les lettres = le secret des marques de luxe ! */
+    text-transform: uppercase;
+}
+
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 25px; 
+}
+
+.main-nav ul li a {
+    color: white;
+    font-weight: 500;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.main-nav ul li a:hover {
+    color: var(--or);
+}
+
+.main-nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--or);
+    transition: width 0.3s ease;
+}
+
+.main-nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* =========================================
+   4. SÉCURITÉ GLOBALE
+   ========================================= */
+/* Empêche la page de déborder sur les côtés (scroll horizontal) */
+body {
+    overflow-x: hidden; 
+}
+
+/* =========================================
+   5. ACCUEIL - HERO SECTION (Plein Écran & Animé)
+   ========================================= */
+.hero-section {
+    position: relative;
+    height: 80vh; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; 
+    
+    /* Magie Plein Écran : Ignore les conteneurs parents */
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+}
+
+.hero-bg-image {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover; 
+    z-index: 0;
+}
+
+.hero-overlay-light {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.35); /* Voile élégant */
+    z-index: 1;
+}
+
+/* --- L'Effet Verre Dépoli (Glassmorphism) --- */
+.hero-content {
+    position: relative;
+    z-index: 2; 
+    text-align: center;
+    color: #ffffff;
+    max-width: 800px;
+    padding: 50px 40px;
+    
+    background: rgba(255, 255, 255, 0.1); 
+    backdrop-filter: blur(5px); 
+    -webkit-backdrop-filter: blur(5px); 
+    border: 1px solid rgba(255, 255, 255, 0.2); 
+    border-radius: 20px; 
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15); 
+}
+
+/* --- Animations de Cascade --- */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-content h1 {
+    font-size: 3.5em;
+    margin-bottom: 15px;
+    font-weight: 700;
+    color: var(--gold-accent, #D4AF37); 
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    
+    opacity: 0;
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+.hero-content p {
+    font-size: 1.4em;
+    margin-bottom: 35px;
+    line-height: 1.5;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 0.4s forwards;
+}
+
+.hero-content .hero-btn {
+    display: inline-block;
+    font-size: 1.1em;
+    padding: 15px 40px;
+    border-radius: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+    text-decoration: none;
+    background-color: var(--primary-blue, #1A2B4C);
+    color: #ffffff;
+    border: 2px solid var(--primary-blue, #1A2B4C);
+    transition: all 0.3s ease;
+    
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 0.8s forwards;
+}
+
+.hero-content .hero-btn:hover {
+    background-color: var(--gold-accent, #D4AF37);
+    border-color: var(--gold-accent, #D4AF37);
+}
+
+/* =========================================
+   6. DESIGN COMMUN DES CARTES APPARTEMENTS
+   (S'applique partout : Accueil, Recherche, etc.)
+   ========================================= */
+.appartement-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); 
+    border: 1px solid rgba(212, 175, 55, 0.2); 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.appartement-card:hover {
+    transform: translateY(-10px); 
+    box-shadow: 0 12px 25px rgba(26, 37, 48, 0.15); 
+}
+
+/* Taille par défaut de l'image (Parfaite pour la page Recherche) */
+.apartment-image-container {
+    width: 100%;
+    height: 220px; 
+    overflow: hidden;
+    position: relative;
+}
+
+.apartment-thumbnail-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s ease; 
+}
+
+.appartement-card:hover .apartment-thumbnail-image {
+    transform: scale(1.05); /* Effet zoom très doux */
+}
+
+/* Contenu texte de la carte */
+.apartment-details { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; }
+.apartment-details h3 { margin-top: 0; font-size: 1.4em; color: var(--primary-blue, #1A2B4C); }
+.ville { color: var(--gold-accent, #D4AF37); font-weight: bold; margin-bottom: 15px; text-transform: uppercase; }
+.description { color: #555; font-size: 1em; line-height: 1.6; margin-bottom: 25px; }
+.pricing-info { margin-top: auto; padding-top: 20px; border-top: 1px solid #eee; }
+.current-price { font-size: 1.3rem; font-weight: bold; color: var(--primary-blue, #1A2B4C); display: block; margin-bottom: 20px; }
+.apartment-actions { display: flex; gap: 15px; }
+.apartment-actions a { flex: 1; padding: 12px; font-size: 0.95rem; text-align: center; font-weight: bold; border-radius: 6px; text-decoration: none; transition: all 0.3s ease; }
+
+/* =========================================
+   7. GRILLE STANDARD (Pour la page Recherche)
+   ========================================= */
+.appartements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); 
+    gap: 30px;
+}
+
+/* =========================================
+   8. GRILLE SPÉCIFIQUE À L'ACCUEIL (Plein écran, 3 par ligne)
+   ========================================= */
+.appartements-list-section {
+    /* 1. LA MAGIE POUR FORCER LE PLEIN ÉCRAN (Arme lourde) */
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-left: calc(50% - 50vw) !important;
+    
+    /* 2. On garde 5% de marge interne gauche/droite pour faire respirer les cartes */
+    padding: 60px 5% !important; 
+    box-sizing: border-box;
+    background-color: var(--bg-light, #F8FAFC);
+}
+
+.fuill {
+    text-align: center;
+    color: var(--primary-blue, #1A2B4C);
+    font-size: 2.5em;
+    margin-bottom: 50px; 
+}
+
+/* La grille forcée à 3 colonnes */
+.sharis-appartements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) !important; /* Force 3 colonnes de taille égale */
+    gap: 40px !important; /* Espace aéré entre les cartes */
+    width: 100%;
+}
+
+/* 3. CORRECTION DE L'EFFET "ALLONGÉ" */
+/* En passant la hauteur à 250px, l'image sera un beau rectangle "paysage" */
+.sharis-appartements-grid .apartment-image-container {
+    height: 250px !important; 
+}
+
+/* LA CLASSE MAGIQUE POUR CACHER LES APPARTEMENTS SUPPLÉMENTAIRES */
+.d-none {
+    display: none !important;
+}
+/* =========================================
+   9. RESPONSIVITÉ (Mobiles et Tablettes)
+   ========================================= */
+/* Sur les écrans moyens (petits ordis/tablettes), on passe à 2 colonnes */
+@media (max-width: 1100px) {
+    .sharis-appartements-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+
+/* Sur mobile, on passe à 1 seule colonne */
+@media (max-width: 768px) {
+    .hero-content { margin: 0 20px; padding: 30px 20px; }
+    .hero-content h1 { font-size: 2.2em; }
+    .hero-content p { font-size: 1.1em; }
+    
+    .sharis-appartements-grid { grid-template-columns: 1fr !important; }
+    .sharis-appartements-grid .apartment-image-container { height: 220px !important; }
+}
+
+/* =========================================
+   6. PAGE DE RECHERCHE AVANCÉE
+   ========================================= */
+.search-page-layout {
+    max-width: 2000px;
+    margin: 40px auto;
+    padding: 0 40px;
+    display: flex;
+    gap: 60px;
+    align-items: flex-start;
+}
+
+/* Colonne de filtres (Fixe à gauche) */
+.search-filters {
+    flex: 0 0 500px; 
+    position: sticky;
+    top: 40px; 
+}
+
+.filter-box {
+    background-color: var(--bg-white);
+    padding: 50px; /* Un peu plus d'espace intérieur */
+    border-radius: 12px;
+    /* Une ombre beaucoup plus douce et diffuse */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); 
+    border: 1px solid var(--border-color); /* Bordure légère au lieu de la grosse barre dorée */
+}
+
+/* On adoucit aussi les champs de saisie */
+.advanced-search-form input[type="text"],
+.advanced-search-form input[type="number"],
+.advanced-search-form input[type="date"] {
+    width: 100%;
+    padding: 12px; /* Champs légèrement plus hauts */
+    border: 1px solid #e2e8f0;
+    border-radius: 8px; /* Coins plus arrondis */
+    background-color: #f8fafc;
+    font-size: 0.95em;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+
+.filter-box h3 {
+    color: var(--bleu-nuit);
+    border-bottom: 2px solid var(--bg-light);
+    padding-bottom: 30px;
+    margin-bottom: 40px;
+}
+
+.advanced-search-form .form-group {
+    margin-bottom: 20px;
+}
+
+.advanced-search-form .form-group label {
+    color: var(--text-dark);
+    font-size: 0.95em;
+    margin-bottom: 10px;
+    display: block;
+    font-weight: 600;
+}
+
+
+
+.advanced-search-form input:focus {
+    border-color: var(--or);
+    outline: none;
+}
+
+.date-inputs {
+    display: flex;
+    gap: 20px;
+}
+
+.date-field {
+    flex: 1;
+}
+
+/* Zone des résultats à droite */
+.search-results-area {
+    flex: 1; 
+}
+
+.results-header {
+    margin-bottom: 40px;
+}
+
+.results-header h2 {
+    color: var(--bleu-nuit);
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+   8. BOUTONS
+   ========================================= */
+.btn-primary, .btn-secondary, .btn-delete {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--or);
+    color: var(--bleu-nuit);
+    border: 1px solid var(--or);
+}
+
+.btn-primary:hover {
+    background-color: var(--or-dark);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    color: var(--bleu-nuit-dark);
+}
+
+.btn-secondary {
+    background-color: var(--bleu-nuit);
+    color: white;
+    border: 1px solid var(--bleu-nuit);
+}
+
+.btn-secondary:hover {
+    background-color: transparent;
+    color: var(--bleu-nuit);
+}
+
+.btn-delete {
+    background-color: var(--secondary-red);
+    color: white;
+}
+
+/* =========================================
+   8. MESSAGES & FOOTER
+   ========================================= */
+.message {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+.message.success {
+    background-color: #e6f7e6; 
+    color: var(--secondary-green);
+    border: 1px solid var(--secondary-green);
+}
+
+.message.error {
+    background-color: #ffe6e6; 
+    color: var(--secondary-red);
+    border: 1px solid var(--secondary-red);
+}
+
+footer {
+    background-color: var(--bleu-nuit);
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 50px;
+    font-size: 0.9em;
+}
+
+/* =========================================
+   9. RESPONSIVE DESIGN
+   ========================================= */
+@media (max-width: 900px) {
+    .search-page-layout {
+        flex-direction: column;
+    }
+    
+    .search-filters {
+        flex: auto;
+        width: 100%;
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2.5em;
+    }
+    
+    .apartment-actions {
+        flex-direction: column; 
+    }
+    
+    .main-nav ul {
+        gap: 15px;
+        font-size: 0.9em;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+/* =========================================
+   10. PAGE DE RÉSERVATION (Design Premium)
+   ========================================= */
+.reservation-page-layout {
+    max-width: 2500px;
+    margin: 100px auto;
+    padding: 0 40px;
+    display: flex;
+    flex-direction: row; /* Force l'affichage côte à côte */
+    gap: 100px;
+    align-items: flex-start;
+}
+
+/* --- Colonne Gauche : Récapitulatif --- */
+.reservation-summary {
+    flex: 4; /* Prend environ 40% de l'espace */
+    min-width: 500px; /* Évite que la colonne ne devienne trop petite */
+}
+
+.reservation-summary h2 {
+    color: var(--bleu-nuit);
+    margin-bottom: 25px;
+    font-size: 1.8em;
+}
+
+/* On ajuste l'image pour qu'elle ne soit pas écrasée */
+.reservation-summary .apartment-image-container {
+    height: 250px; /* L'image sera plus haute et bien proportionnée */
+    width: 100%;
+}
+
+.reservation-summary .appartement-card {
+    margin: 0; /* Enlève les marges automatiques */
+    cursor: default; /* Enlève le curseur "cliquable" car on y est déjà */
+}
+
+.reservation-summary .appartement-card:hover {
+    transform: none; /* Désactive l'animation de survol pour cette page */
+    box-shadow: 0 4px 10px var(--shadow-light);
+}
+
+/* --- Colonne Droite : Formulaire --- */
+.reservation-form-container {
+    flex: 8; /* Prend un peu plus de place que l'image (environ 60%) */
+    background-color: var(--bg-white);
+    padding: 70px; /* Plus d'espace respirable à l'intérieur */
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08); /* Ombre douce et élégante */
+    border: 1px solid var(--border-color);
+    margin-top: 60px; /* Aligne visuellement le formulaire sous le titre H2 de gauche */
+}
+
+.reservation-form-container .form-group label {
+    color: var(--bleu-nuit);
+    font-weight: 700;
+}
+
+/* Des champs de saisie plus grands et confortables */
+.reservation-form-container input {
+    padding: 15px;
+    border-radius: 10px;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    font-size: 1.05em;
+}
+
+.reservation-form-container input:focus {
+    background-color: #ffffff;
+    border-color: var(--or);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+/* --- Responsivité (Pour les tablettes et téléphones) --- */
+@media (max-width: 900px) {
+    .reservation-page-layout {
+        flex-direction: column; /* On ré-empile proprement sur petit écran */
+        gap: 30px;
+    }
+    
+    .reservation-summary {
+        width: 100%;
+        min-width: auto;
+    }
+    
+    .reservation-form-container {
+        margin-top: 0;
+        padding: 60px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+/* =========================================
+   11. PAGES DE CONNEXION & INSCRIPTION
+   ========================================= */
+.auth-page-layout {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh; /* Permet de centrer verticalement */
+    padding: 40px 20px;
+}
+
+.auth-form-container {
+    width: 100%;
+    max-width: 450px; /* Une petite carte très élégante */
+    padding: 40px; /* On réutilise et on amplifie l'effet du .filter-box */
+}
+
+.auth-form-container h2 {
+    text-align: center;
+    color: var(--bleu-nuit);
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.95em;
+    color: var(--text-medium);
+}
+
+.auth-link a {
+    color: var(--or);
+    font-weight: bold;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   12. PAGE MON PROFIL
+   ========================================= */
+.profile-page-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 60px auto;
+}
+
+.profile-page-container .page-title {
+    text-align: center;
+    color: var(--bleu-nuit);
+    font-size: 2.2em;
+    margin-bottom: 40px;
+}
+
+/* La disposition flexible pour mettre les cartes côte à côte */
+.profile-forms-layout {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* Le style de chaque carte */
+.profile-form-card {
+    flex: 1; /* Chaque carte prend la même largeur */
+    padding: 40px;
+}
+
+.profile-form-card h3 {
+    color: var(--or);
+    margin-bottom: 25px;
+    font-size: 1.4em;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+/* Responsivité pour les tablettes et mobiles */
+@media (max-width: 850px) {
+    .profile-forms-layout {
+        flex-direction: column; /* Les cartes se mettent l'une sous l'autre */
+    }
+}
+
+/* =========================================
+   14. PAGE DÉTAILS D'UN APPARTEMENT
+   ========================================= */
+.apartment-details-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.details-header {
+    margin-bottom: 30px;
+}
+
+.details-header h1 {
+    color: var(--primary-blue, #1A2B4C);
+}
+
+.details-header .location {
+    color: var(--text-medium);
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+/* --- Image principale --- */
+.main-image-container {
+    margin-bottom: 40px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.main-image-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-height: 600px;
+    object-fit: cover;
+}
+
+/* --- Galerie d'images secondaires --- */
+.gallery-section {
+    margin-bottom: 40px;
+}
+
+.gallery-section h3 {
+    color: var(--gold-accent, #D4AF37);
+    margin-bottom: 20px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+/* --- Agencement Description (Gauche) / Info (Droite) --- */
+.details-content-wrapper {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap; /* Passe l'un sous l'autre sur mobile */
+}
+
+/* Colonne de gauche (Description) */
+.description-full {
+    flex: 2;
+    min-width: 300px;
+}
+
+.description-full h3 {
+    color: var(--primary-blue, #1A2B4C);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.description-full p {
+    line-height: 1.8;
+    color: var(--text-medium);
+    margin-top: 20px;
+}
+
+/* Colonne de droite (Boîte de réservation) */
+.apartment-sidebar-info {
+    flex: 1;
+    min-width: 300px;
+    height: fit-content;
+    padding: 30px;
+    border-radius: 8px;
+    background-color: var(--bg-white);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Effet "Carte" */
+    border: 1px solid var(--border-color);
+}
+
+.apartment-sidebar-info h3 {
+    color: var(--gold-accent, #D4AF37);
+    margin-bottom: 20px;
+    margin-top: 0;
+}
+
+.apartment-sidebar-info ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.apartment-sidebar-info li {
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+/* Enlève la ligne sous le dernier élément de la liste */
+.apartment-sidebar-info li:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* Les valeurs alignées à droite (Prix, capacité...) */
+.apartment-sidebar-info .valeur {
+    float: right;
+    font-weight: 600;
+}
+
+.apartment-sidebar-info .prix-valeur {
+    color: var(--primary-blue, #1A2B4C);
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* Boutons d'action dans la colonne de droite */
+.sidebar-actions {
+    margin-top: 30px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.sidebar-actions .btn-primary, 
+.sidebar-actions .btn-secondary {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    font-size: 1.1em;
+    text-align: center;
+}

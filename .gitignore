@@ -1,0 +1,12 @@
+# Fichiers de configuration sensibles (Ne pas envoyer le vrai mot de passe)
+config/db.php
+
+# Fichiers système Windows/Mac
+.DS_Store
+Thumbs.db
+
+*.exe
+
+# Dossiers d'éditeurs de code (VS Code, PHPStorm)
+.vscode/
+.idea/
